@@ -1,15 +1,12 @@
 // Product type structure for B2B and B2C channels
 
+// Recursive type that can be either a string array (products) or an object (nested structure)
 type ProductTypeValue = string[] | { [key: string]: ProductTypeValue };
-
-type SubcategoryValue = {
-  [productType: string]: ProductTypeValue;
-};
 
 export interface ProductTypeStructure {
   [channel: string]: {
     [category: string]: {
-      [subcategory: string]: SubcategoryValue | { [nestedSubcategory: string]: SubcategoryValue };
+      [subcategory: string]: ProductTypeValue;
     };
   };
 }

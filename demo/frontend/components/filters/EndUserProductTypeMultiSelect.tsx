@@ -49,6 +49,23 @@ export function EndUserProductTypeMultiSelect() {
       if (!subcategories || typeof subcategories !== 'object') return
       
       Object.entries(subcategories).forEach(([subcategory, productTypes]) => {
+        // Handle case where subcategory directly contains an array
+        if (Array.isArray(productTypes)) {
+          productTypes.forEach((product) => {
+            if (typeof product === 'string') {
+              products.push({
+                path: `${category} > ${subcategory} > ${product}`,
+                product,
+                category,
+                subcategory,
+                productType: subcategory, // Use subcategory as productType when direct array
+              })
+            }
+          })
+          return
+        }
+        
+        // Handle case where subcategory contains nested productTypes object
         if (!productTypes || typeof productTypes !== 'object') return
         
         Object.entries(productTypes).forEach(([productType, productList]) => {
