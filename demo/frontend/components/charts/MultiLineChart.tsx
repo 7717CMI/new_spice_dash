@@ -1,0 +1,240 @@
+'use client'
+
+import { useMemo } from 'react'
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer
+} from 'recharts'
+import { CHART_THEME, getChartColor } from '@/lib/chart-theme'
+import { filterData, prepareLineChartData, getUniqueGeographies, getUniqueSegments } from '@/lib/data-processor'
+import { useDashboardStore } from '@/lib/store'
+import { DemoDataWatermark } from '@/components/ui/DemoDataWatermark'
+
+interface MultiLineChartProps {
+  title?: string
+  height?: number
+}
+
+export function MultiLineChart({ title, height = 400 }: MultiLineChartProps) {
+  const { data, filters } = useDashboardStore()
+
+  const chartData = useMemo(() => {
+    if (!data) return { data: [], series: [] }
+
+    const dataset = filters.dataType === 'value'
+      ? data.data.value.geography_segment_matrix
+      : data.data.volume.geography_segment_matrix
+
+    const filtered = filterData(dataset, filters, data.dimensions.geographies)
+    const prepared = prepareLineChartData(filtered, filters)
+
+    // Determine series based on view mode and selections
+    let series: string[] = []
+    
+    if (filters.viewMode === 'segment-mode') {
+      // When multiple geographies are selected, each line represents a segment
+      // aggregating all selected geographies
+      series = getUniqueSegments(filtered)
+    } else if (filters.viewMode === 'geography-mode') {
+      // When multiple segments are selected, each line represents a geography
+      // aggregating all selected segments
+      series = getUniqueGeographies(filtered)
+    } else if (filters.viewMode === 'matrix') {
+      // Matrix view - combine geography and segment
+      const uniquePairs = new Set<string>()
+      filtered.forEach(record => {
+        uniquePairs.add(`${record.geography}::${record.segment}`)
+      })
+      series = Array.from(uniquePairs)
+    }
+
+    // Log for debugging
+    console.log('📈 Line Chart Data:', {
+      filteredCount: filtered.length,
+      preparedLength: prepared.length,
+      series: series,
+      viewMode: filters.viewMode,
+      geographies: filters.geographies,
+      segments: filters.segments
+    })
+
+    return { data: prepared, series }
+  }, [data, filters])
+
+  if (!data || chartData.data.length === 0) {
+    return (
+      <div className="flex items-center justify-center h-96 bg-gray-50 rounded-lg">
+        <div className="text-center">
+          <p className="text-gray-500">No data to display</p>
+          <p className="text-sm text-gray-400 mt-1">
+            Try adjusting your filters
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  const yAxisLabel = filters.dataType === 'value'
+    ? `Market Value (${data.metadata.currency} ${data.metadata.value_unit})`
+    : `Market Volume (${data.metadata.volume_unit})`
+
+  // Matrix view should use heatmap instead
+  if (filters.viewMode === 'matrix') {
+    return (
+      <div className="flex items-center justify-center h-96 bg-gray-50 rounded-lg">
+        <div className="text-center">
+          <p className="text-gray-500 text-lg font-medium">Matrix View Active</p>
+          <p className="text-sm text-gray-400 mt-2">
+            Please switch to the Heatmap tab to see the matrix visualization
+          </p>
+          <p className="text-xs text-gray-400 mt-1">
+            Line charts work best with Segment Mode or Geography Mode
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="w-full">
+      {title && (
+        <h3 className="text-lg font-semibold mb-4 text-gray-900">{title}</h3>
+      )}
+      
+      <div className="relative">
+        <DemoDataWatermark />
+        <ResponsiveContainer width="100%" height={height}>
+        <LineChart data={chartData.data}>
+          <CartesianGrid {...CHART_THEME.grid} />
+          <XAxis 
+            dataKey="year" 
+            tick={{ fontSize: 12, fill: '#111827' }}
+            label={{ value: 'Year', position: 'insideBottom', offset: -5, style: { fill: '#111827', fontSize: 12 } }}
+          />
+          <YAxis 
+            tick={{ fontSize: 12, fill: '#111827' }}
+            label={{ value: yAxisLabel, angle: -90, position: 'insideLeft', style: { fill: '#111827', fontSize: 12 } }}
+          />
+          <Tooltip 
+            content={({ active, payload, label }) => {
+              if (active && payload && payload.length) {
+                const year = label
+                const unit = filters.dataType === 'value'
+                  ? `${data.metadata.currency} ${data.metadata.value_unit}`
+                  : data.metadata.volume_unit
+                
+                const total = payload.reduce((sum: number, entry: any) => sum + (entry.value || 0), 0)
+                
+                return (
+                  <div className="bg-white p-4 border border-gray-200 rounded-lg shadow-lg min-w-[250px]">
+                    <p className="font-semibold text-gray-900 mb-3 pb-2 border-b border-gray-200">
+                      Year: <span className="text-blue-600">{year}</span>
+                    </p>
+                    <div className="space-y-2">
+                      {payload.map((entry: any, index: number) => {
+                        const value = entry.value as number
+                        const name = entry.name as string
+                        const color = entry.color
+                        
+                        return (
+                          <div key={index} className="flex items-center justify-between gap-4">
+                            <div className="flex items-center gap-2">
+                              <div 
+                                className="w-3 h-3 rounded-full" 
+                                style={{ backgroundColor: color }}
+                              ></div>
+                              <span className="text-sm font-medium text-gray-700">
+                                {name}
+                              </span>
+                            </div>
+                            <div className="text-right">
+                              <span className="text-sm font-semibold text-gray-900">
+                                {value.toLocaleString(undefined, { 
+                                  minimumFractionDigits: 2, 
+                                  maximumFractionDigits: 2 
+                                })}
+                              </span>
+                              <span className="text-xs text-gray-500 ml-1">
+                                {unit}
+                              </span>
+                            </div>
+                          </div>
+                        )
+                      })}
+                      {payload.length > 1 && (
+                        <div className="flex items-center justify-between gap-4 mt-2 pt-2 border-t border-gray-200">
+                          <span className="text-sm font-semibold text-gray-900">Total</span>
+                          <div className="text-right">
+                            <span className="text-sm font-bold text-gray-900">
+                              {total.toLocaleString(undefined, { 
+                                minimumFractionDigits: 2, 
+                                maximumFractionDigits: 2 
+                              })}
+                            </span>
+                            <span className="text-xs text-gray-500 ml-1">
+                              {unit}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <div className="mt-3 pt-2 border-t border-gray-200 text-xs text-gray-500">
+                      Trend analysis from {filters.yearRange[0]} to {filters.yearRange[1]}
+                    </div>
+                  </div>
+                )
+              }
+              return null
+            }}
+          />
+          <Legend {...CHART_THEME.legend} />
+          
+          {chartData.series.map((seriesName, index) => (
+            <Line
+              key={seriesName}
+              type="monotone"
+              dataKey={seriesName}
+              stroke={getChartColor(index)}
+              strokeWidth={2}
+              dot={{ r: 3 }}
+              activeDot={{ r: 5 }}
+              name={seriesName}
+              connectNulls={true}
+            />
+          ))}
+        </LineChart>
+      </ResponsiveContainer>
+      </div>
+
+      {chartData.series.length > 0 && (
+        <div className="mt-4 text-sm text-gray-600 text-center">
+          {filters.viewMode === 'segment-mode' && filters.geographies.length > 1 ? (
+            <>
+              Trend comparison of {chartData.series.length} segments
+              {' '}(aggregated across {filters.geographies.length} geographies)
+              {' '}from {filters.yearRange[0]} to {filters.yearRange[1]}
+            </>
+          ) : filters.viewMode === 'geography-mode' && filters.segments.length > 1 ? (
+            <>
+              Trend comparison of {chartData.series.length} geographies
+              {' '}(aggregated across {filters.segments.length} segments)
+              {' '}from {filters.yearRange[0]} to {filters.yearRange[1]}
+            </>
+          ) : (
+            <>
+              Trend comparison of {chartData.series.length} {filters.viewMode === 'segment-mode' ? 'segments' : 'geographies'}
+          {' '}from {filters.yearRange[0]} to {filters.yearRange[1]}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+

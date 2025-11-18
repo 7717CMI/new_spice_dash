@@ -1,0 +1,354 @@
+{
+  "B2B": {
+    "Food & Beverage": {
+      "Foodservice / HoReCa": {
+        "Single / Individual Spices": [
+          "Chilli",
+          "Turmeric",
+          "Coriander",
+          "Cumin",
+          "Black Pepper",
+          "White Pepper",
+          "Green Cardamom",
+          "Black Cardamom",
+          "Clove",
+          "Cinnamon",
+          "Cassia",
+          "Fennel",
+          "Fenugreek Seed",
+          "Mustard Seed (Black)",
+          "Mustard Seed (Yellow)",
+          "Mustard Seed (Brown)",
+          "Bay Leaf",
+          "Nutmeg",
+          "Mace",
+          "Star Anise",
+          "Carom Seeds (Ajwain)",
+          "Nigella Seeds (Kalonji)",
+          "White Sesame Seeds",
+          "Black Sesame Seeds",
+          "Poppy Seeds",
+          "Dry Ginger",
+          "Dry Garlic",
+          "Tamarind"
+        ],
+        "Blended / Mixed Spices": [
+          "Garam Masala Blends",
+          "Generic Curry Masala Blends",
+          "Biryani Masala Blends",
+          "Pulao Masala Blends",
+          "Sabzi / Vegetable Masala Blends",
+          "Dal Masala Blends",
+          "Meat Masala Blends",
+          "Chicken Masala Blends",
+          "Mutton Masala Blends",
+          "Fish Masala Blends",
+          "Seafood Masala Blends",
+          "Tandoori Masala Blends",
+          "BBQ Masala Blends",
+          "Kebab Masala Blends",
+          "Sambar Masala Blends",
+          "Rasam Masala Blends",
+          "Chaat Masala Blends",
+          "Street-Food Masala Blends (e.g., Pani Puri, Bhel)",
+          "Pickle Masala Blends",
+          "Regional Punjabi Masala Blends",
+          "Regional Mughlai Masala Blends",
+          "Regional South Indian Masala Blends",
+          "Regional Rajasthani Masala Blends"
+        ],
+        "Seasonings & Flavour Mixes": [
+          "Table Sprinkle Seasonings",
+          "French Fries Seasonings",
+          "Tikka Seasonings",
+          "Kebab Seasonings",
+          "Gravy Booster Seasonings",
+          "Salad Seasonings",
+          "Sandwich Seasonings",
+          "Pizza Seasonings",
+          "Pasta Seasonings",
+          "Indo-Chinese Seasonings",
+          "Fusion Cuisine Seasonings"
+        ],
+        "Spice Derivatives & Extracts": [
+          "Chilli Oleoresin",
+          "Paprika Oleoresin",
+          "Black Pepper Oleoresin",
+          "Garlic Oleoresin",
+          "Onion Oleoresin",
+          "Turmeric Oleoresin",
+          "Capsaicin Extract",
+          "Curcumin Extract",
+          "Piperine Extract",
+          "Mixed Spice Essential Oils (for kitchens using concentrates)"
+        ]
+      },
+      "Food & Beverage Processing": {
+        "Packaged Foods (snacks, namkeens, instant foods)": [
+          "Single / Individual Spices",
+          "Blended / Mixed Spices",
+          "Seasonings & Flavour Mixes",
+          "Spice Derivatives & Extracts"
+        ],
+        "Meat & Poultry Processing": [
+          "Single / Individual Spices",
+          "Blended / Mixed Spices",
+          "Seasonings & Flavour Mixes",
+          "Spice Derivatives & Extracts"
+        ],
+        "Ready-to-Eat / Ready-to-Cook Meals": [
+          "Single / Individual Spices",
+          "Blended / Mixed Spices",
+          "Seasonings & Flavour Mixes",
+          "Spice Derivatives & Extracts"
+        ],
+        "Sauces, Ketchups, Dips & Chutneys": [
+          "Single / Individual Spices",
+          "Blended / Mixed Spices",
+          "Seasonings & Flavour Mixes",
+          "Spice Derivatives & Extracts"
+        ],
+        "Bakery & Confectionery": [
+          "Single / Individual Spices",
+          "Blended / Mixed Spices",
+          "Seasonings & Flavour Mixes",
+          "Spice Derivatives & Extracts"
+        ],
+        "Beverages (Masala Tea, Spiced Milk, Health Drinks, RTD beverages)": [
+          "Single / Individual Spices",
+          "Blended / Mixed Spices",
+          "Seasonings & Flavour Mixes",
+          "Spice Derivatives & Extracts"
+        ]
+      }
+    },
+    "Non-Food Industrial": {
+      "Nutraceuticals & Dietary Supplements": {
+        "Single / Individual Spices": [
+          "Turmeric Powder",
+          "Dry Ginger Powder",
+          "Cinnamon Powder",
+          "Black Pepper Powder"
+        ],
+        "Blended / Mixed Spices": [
+          "Joint Health Spice Blends",
+          "Immunity Booster Spice Blends",
+          "Digestive Spice Blends"
+        ],
+        "Seasonings & Flavour Mixes": [
+          "Flavoured Nutraceutical Seasoning Blends (for powders)"
+        ],
+        "Spice Derivatives & Extracts": [
+          "Curcumin Extract",
+          "Piperine Extract",
+          "Gingerol-Rich Extracts",
+          "Cinnamon Polyphenol Extracts",
+          "Capsaicin Extract"
+        ]
+      },
+      "Pharmaceuticals & Ayurveda Formulations": {
+        "Single / Individual Spices": [
+          "Turmeric",
+          "Dry Ginger",
+          "Black Pepper",
+          "Long Pepper",
+          "Clove",
+          "Cinnamon",
+          "Fennel",
+          "Carom Seeds (Ajwain)",
+          "Coriander"
+        ],
+        "Blended / Mixed Spices": [
+          "Classical Ayurvedic Spice Blends",
+          "Proprietary Herbal-Spice Blends"
+        ],
+        "Seasonings & Flavour Mixes": [
+          "Flavouring Blends for Syrups and Suspensions"
+        ],
+        "Spice Derivatives & Extracts": [
+          "Turmeric Extract",
+          "Piperine Extract",
+          "Ginger Extract",
+          "Clove Oil",
+          "Cinnamon Oil"
+        ]
+      },
+      "Cosmetics & Personal Care Products": {
+        "Single / Individual Spices": [
+          "Turmeric Powder",
+          "Dry Ginger Powder"
+        ],
+        "Blended / Mixed Spices": [
+          "Ayurvedic Ubtan Spice Blends",
+          "Herbal Face Pack Spice Blends"
+        ],
+        "Seasonings & Flavour Mixes": [
+          "Oral-Care Flavour Blends (Spice-Based)"
+        ],
+        "Spice Derivatives & Extracts": [
+          "Turmeric Extract",
+          "Clove Oil",
+          "Cinnamon Oil",
+          "Pepper Oil",
+          "Mixed Spice Essential Oils for Personal Care"
+        ]
+      },
+      "Fragrances & Perfumery": {
+        "Single / Individual Spices": [
+          "Green Cardamom",
+          "Clove",
+          "Cinnamon",
+          "Nutmeg",
+          "Mace",
+          "Star Anise",
+          "Black Pepper"
+        ],
+        "Blended / Mixed Spices": [
+          "Warm Spice Fragrance Blends",
+          "Oriental Spice Fragrance Blends"
+        ],
+        "Seasonings & Flavour Mixes": [
+          "Flavour Fragrance Blends for Oral-Care Products"
+        ],
+        "Spice Derivatives & Extracts": [
+          "Cardamom Oil",
+          "Clove Oil",
+          "Cinnamon Oil",
+          "Nutmeg Oil",
+          "Mace Oil",
+          "Pepper Oil"
+        ]
+      },
+      "Natural Colours, Flavours & Additives for Industrial Use": {
+        "Single / Individual Spices": [
+          "Turmeric",
+          "Paprika",
+          "Chilli",
+          "Annatto-Type Spice Material"
+        ],
+        "Blended / Mixed Spices": [
+          "Custom Clean-Label Flavour Blends"
+        ],
+        "Seasonings & Flavour Mixes": [
+          "Functional Flavour Carrier Blends (Spice-Based)"
+        ],
+        "Spice Derivatives & Extracts": [
+          "Turmeric Colour Extract",
+          "Paprika Colour Extract",
+          "Chilli Oleoresin",
+          "Annatto Colour Extract",
+          "Mixed Spice Flavour Oleoresins",
+          "Encapsulated Colour-Flavour Systems"
+        ]
+      }
+    }
+  },
+  "B2C": {
+    "Household / Retail Consumption": {
+      "Single / Individual Spices": {
+        "Chilli": [],
+        "Turmeric": [],
+        "Coriander": [],
+        "Cumin": [],
+        "Black Pepper": [],
+        "White Pepper": [],
+        "Green Cardamom": [],
+        "Black Cardamom": [],
+        "Clove": [],
+        "Cinnamon": [],
+        "Cassia": [],
+        "Fennel": [],
+        "Fenugreek Seed": [],
+        "Fenugreek Leaf (Kasuri Methi)": [],
+        "Mustard Seed (Black)": [],
+        "Mustard Seed (Yellow)": [],
+        "Mustard Seed (Brown)": [],
+        "Bay Leaf": [],
+        "Nutmeg": [],
+        "Mace": [],
+        "Star Anise": [],
+        "Carom Seeds (Ajwain)": [],
+        "Nigella Seeds (Kalonji)": [],
+        "White Sesame Seeds": [],
+        "Black Sesame Seeds": [],
+        "Poppy Seeds": [],
+        "Dry Ginger": [],
+        "Dry Garlic": [],
+        "Tamarind": []
+      },
+      "Blended / Mixed Spices": {
+        "Garam Masala": [],
+        "Generic Curry Masala": [],
+        "Chhole Masala": [],
+        "Rajma Masala": [],
+        "Sabzi Masala": [],
+        "Pav Bhaji Masala": [],
+        "Biryani Masala": [],
+        "Pulao Masala": [],
+        "Meat Masala": [],
+        "Chicken Masala": [],
+        "Fish Masala": [],
+        "Egg Curry Masala": [],
+        "Sambar Masala": [],
+        "Rasam Masala": [],
+        "Chaat Masala": [],
+        "Pickle Masala": [],
+        "Paneer Masala": [],
+        "Tandoori Masala": [],
+        "BBQ Masala": [],
+        "Regional Punjabi Masala": [],
+        "Regional South Indian Masala": [],
+        "Regional Bengali Masala": [],
+        "Regional Maharashtrian Masala": []
+      },
+      "Seasonings & Flavour Mixes": {
+        "Snack Seasonings": [],
+        "Salad Seasonings": [],
+        "Curd / Raita Seasonings": [],
+        "Noodle Masala Sachets": [],
+        "Pasta Masala Sachets": [],
+        "Pizza Seasonings": [],
+        "Pasta Seasonings": [],
+        "Peri-Peri Seasonings": [],
+        "Global Cuisine Seasonings": []
+      },
+      "Spice Derivatives & Extracts": {
+        "Curcumin Extract (Retail Packs)": [],
+        "Pepper Extract (Retail Packs)": [],
+        "Mixed Spice Drops / Concentrates": []
+      }
+    },
+    "Home-Based / Micro Food Businesses": {
+      "Single / Individual Spices": {
+        "Chilli": [],
+        "Turmeric": [],
+        "Coriander": [],
+        "Cumin": [],
+        "Black Pepper": [],
+        "Green Cardamom": [],
+        "Clove": [],
+        "Cinnamon": [],
+        "Bay Leaf": [],
+        "Dry Ginger": [],
+        "Dry Garlic": []
+      },
+      "Blended / Mixed Spices": {
+        "Bulk Curry Masala Blends": [],
+        "Bulk Biryani Masala Blends": [],
+        "Bulk Tandoori Masala Blends": [],
+        "Bulk Chaat Masala Blends": [],
+        "Custom House-Recipe Masala Blends": []
+      },
+      "Seasonings & Flavour Mixes": {
+        "Tiffin Meal Seasonings": [],
+        "Home-Catering Snack Seasonings": [],
+        "Cloud-Kitchen Signature Seasonings": []
+      },
+      "Spice Derivatives & Extracts": {
+        "Chilli Oleoresin (Small Packs)": [],
+        "Turmeric Extract (Small Packs)": [],
+        "Mixed Spice Concentrates for Signature Gravies": []
+      }
+    }
+  }
+}
