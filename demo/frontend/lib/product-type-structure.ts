@@ -1,11 +1,15 @@
 // Product type structure for B2B and B2C channels
 
+type ProductTypeValue = string[] | { [key: string]: ProductTypeValue };
+
+type SubcategoryValue = {
+  [productType: string]: ProductTypeValue;
+};
+
 export interface ProductTypeStructure {
   [channel: string]: {
     [category: string]: {
-      [subcategory: string]: {
-        [productType: string]: string[];
-      };
+      [subcategory: string]: SubcategoryValue | { [nestedSubcategory: string]: SubcategoryValue };
     };
   };
 }
