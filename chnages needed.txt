@@ -1,0 +1,62 @@
+
+Replace Comparative Market Analysis with coherent Dashboard
+Market Name
+Abbrivation
+
+Coherent Dashboard
+Head and Neck Cancer Drugs Market Analysis & Forecast: 2025-2032
+
+Add KPI data
+
+Market analysis- 
+Coherent opportunity matrix
+Competitive intellegence
+Customer intellegemce
+
+
+Market analysis- Grouped Bars charts, Line Chart,  Heatmap, Data Table, Waterfall Chart
+Coherent opportunity matrix- Bubble Chart
+Competitive intellegence- Company Market Share Analysis, Competitive Dashboard
+Customer Intellegemce- Customer Intelligence, Distributors Intelligence Database
+
+
+Market analysis and Coherent opportunity matrix
+
+Time series- always forecast and by default
+
+
+Top market(Current year market size) (cover top three region)
+
+
+growth leaders- (CAGR)- cover top 2 region
+
+ both geo center
+
+emerging market- (CAGR)  - top 5 countries
+
+
+segment center replace with Geography Mode and geography center with Segment Mode
+
+
+need to check x and y axis and heading for all graphs
+
+3) Competitive intellegence (compititive dashboard and company market share analysis)- for current year
+
+4) Customer intellegemce- from adity and vimarsh
+
+
+
+Absolute Growth
+
++135.2% (USD 35,465.0 Mn)- replace with incremental grth
+
+Customer Intelligence - three modules from pankaj
+
+
+
+Module 1 - Standard- COMPANY INFORMATION, CONTACT DETAILS
+Module 2 - Advance- COMPANY INFORMATION, CONTACT DETAILS, PRODUCT PORTFOLIO
+Module 3 - Premium- COMPANY INFORMATION, CONTACT DETAILS, PRODUCT PORTFOLIO, BRANDS DISTRIBUTED, DISTRIBUTION CHANNELS, Regional & Operational Coverage, CMI Insights
+
+
+
